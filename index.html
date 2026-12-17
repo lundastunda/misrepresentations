@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Misrepresentations</title>
-<meta name="claude:search" content="An interactive marionette stage with the puppet cast of the artwork Misrepresentations: Clitoris and Basketball. Pick a character, steer its wooden control with the mouse, make it talk, wave or cut its strings, and click it to switch between its 2020 and 2023 outfits. The basketball bounces across the whole page when it dribbles, and a small hoops game lets you throw baskets. Black text on white, drawn puppets with strings.">
+<meta name="claude:search" content="An interactive marionette stage with the puppet cast of the artwork Misrepresentations: Clitoris and Basketball. Pick a character, steer its wooden control with the mouse, make it talk out loud, wave or cut its strings, and click it to switch between its 2020 and 2023 outfits. The basketball bounces across the whole page when it dribbles, and a small hoops game lets you throw baskets. Black text on white, drawn puppets with strings.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -87,6 +87,7 @@ svg[data-look=knit] .d,svg[data-look=suit] .k{display:none}
   <button id="talk">Say something</button>
   <button id="cut">Cut the strings</button>
   <button id="wave">Wave</button>
+  <button id="voice" aria-pressed="true">Voices on</button>
   <button id="outfit">Outfit 2023</button>
   <small id="hint">Move to steer the control. Click the puppet to talk.</small>
 </div>
@@ -263,7 +264,7 @@ function dress(){
 function swap(){yr=yr===2020?2023:2020;dress();vy-=7;if(cur.kind==='band')mem.forEach(m=>m.w-=6)}
 function choose(id){
   const c=C.find(x=>x.id===id)||C.find(x=>x.id==='lunda-stunda');
-  if(cur===c)return;cur=c;li=0;cut=false;wave=0;talkT=0;
+  if(cur===c)return;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){};cur=c;li=0;cut=false;wave=0;talkT=0;
   document.querySelectorAll('#cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===c.id));
   $('pname').textContent=c.name;document.title=c.name+' · Misrepresentations';
   $('prof').innerHTML=c.prof.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('');
@@ -291,13 +292,34 @@ function pt(e){const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.wi
 sv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(cur.kind==='car'){tx=Math.max(140,Math.min(660,x));return}if(cut)return;tx=Math.max(110,Math.min(690,x));ty=Math.max(50,Math.min(170,y-40))});
 sv.addEventListener('pointerdown',e=>{const[x,y]=pt(e);if(!inside(x,y))return;if(cur.p23||cur.kind==='band')swap();else say()});
 $('outfit').onclick=swap;
+/* voices */
+const VO={narrator:[1,.95,0],marcello:[.6,.9,1],clitoris:[1.45,1.05,2],basketball:[1.25,1.15,3],gallerist:[.9,1.3,4],'lunda-stunda':[1.1,1,5],'brumm-brumm':[.4,.85,6],'doris-klit':[1.8,1.1,7]};
+const syn=window.speechSynthesis;let voiceOn=!!syn,vs=[];
+const loadV=()=>{try{const a=syn.getVoices();vs=a.filter(v=>/^en/i.test(v.lang));if(!vs.length)vs=a}catch(_){}};
+if(syn){loadV();try{syn.addEventListener('voiceschanged',loadV)}catch(_){}}else $('voice').style.display='none';
+function speak(id,text,onend){
+  if(!voiceOn||!syn)return false;
+  const tx=String(text).replace(/\([^)]*\)/g,'').trim();if(!tx)return false;
+  try{
+    syn.cancel();
+    const u=new SpeechSynthesisUtterance(tx),o=VO[id]||[1,1,0];
+    u.pitch=o[0];u.rate=o[1];u.lang='en-GB';
+    if(vs.length)u.voice=vs[o[2]%vs.length];
+    u.onend=u.onerror=()=>onend&&onend();
+    syn.speak(u);return true;
+  }catch(_){return false}
+}
+window.misSpeak=speak;
+$('voice').onclick=()=>{voiceOn=!voiceOn;$('voice').textContent=voiceOn?'Voices on':'Voices off';$('voice').setAttribute('aria-pressed',voiceOn);if(!voiceOn&&syn)try{syn.cancel()}catch(_){}};
 function say(txt){
   const s=txt||cur.lines[li++%cur.lines.length];
   if(cur.lunda){hc=(hc+1)%HAIR.length;const h=$('hair');if(h)h.innerHTML=HAIR[hc]}
   bub.textContent=s;bub.classList.add('on');talkT=90;
+  const who=cur;
+  if(speak(who.id,s,()=>{if(cur===who){talkT=0;clearTimeout(hideT);hideT=setTimeout(()=>bub.classList.remove('on'),1200)}}))talkT=Math.max(90,s.length*5);
   const item=document.createElement('li');item.innerHTML=`<b>${esc(cur.name)}:</b> `;item.append(s);feed.prepend(item);
   while(feed.children.length>10)feed.lastChild.remove();
-  clearTimeout(hideT);hideT=setTimeout(()=>bub.classList.remove('on'),5600);
+  clearTimeout(hideT);hideT=setTimeout(()=>bub.classList.remove('on'),Math.max(5600,s.length*90));
 }
 $('talk').onclick=()=>{sv.dataset.look='knit';say()};
 $('wave').onclick=()=>{
@@ -456,12 +478,12 @@ function phys(){
   const L=hx-32,R=hx+32,bd=hx+40;
   rim(L,hy);rim(R,hy);
   if(b.x+BR>bd&&b.x-BR<bd+8&&b.y>hy-80&&b.y<hy+12){if(b.vx>0){b.x=bd-BR;b.vx*=-.6}else{b.x=bd+8+BR;b.vx*=-.6}}
-  if(!scored&&py<hy&&b.y>=hy&&b.x>L+4&&b.x<R-4&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}$('gsay').textContent='Basketball: '+lines[li++%lines.length];ui()}
+  if(!scored&&py<hy&&b.y>=hy&&b.x>L+4&&b.x<R-4&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=lines[li++%lines.length];$('gsay').textContent='Basketball: '+l;window.misSpeak&&misSpeak('basketball',l);ui()}
   if(b.y>FL-BR){b.y=FL-BR;b.vy*=-.62;b.vx*=.85;if(Math.abs(b.vy)<1.2)b.vy=0}
   if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)*.7}
   if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)*.7}
   if(b.y>=FL-BR-1&&Math.abs(b.vx)<.4)rest++;
-  if(rest>30||life>600){if(!scored){streak=0;$('gsay').textContent='Basketball: I didn\'t get anything.'}else newHoop();ballHome()}
+  if(rest>30||life>600){if(!scored){streak=0;$('gsay').textContent='Basketball: I didn\'t get anything.';window.misSpeak&&misSpeak('basketball','I didn\'t get anything.')}else newHoop();ballHome()}
 }
 function ballArt(x,y,r){g.save();g.translate(x,y);g.rotate(r);g.fillStyle='#ff9a2e';g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.arc(0,0,BR,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-BR,1);g.quadraticCurveTo(0,-3,BR,1);g.moveTo(-2,-BR);g.quadraticCurveTo(4,0,-2,BR);g.moveTo(-12,-13);g.quadraticCurveTo(-4,0,-12,13);g.moveTo(12,-13);g.quadraticCurveTo(4,0,12,13);g.stroke();g.restore()}
 function draw(){
