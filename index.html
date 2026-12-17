@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Misrepresentations</title>
-<meta name="claude:search" content="An interactive marionette stage with the puppet cast of the artwork Misrepresentations: Clitoris and Basketball. Pick a character, steer its wooden control with the mouse, make it talk, wave or cut its strings, and click it to switch between its 2020 and 2023 outfits. Black text on white, drawn puppets with strings.">
+<meta name="claude:search" content="An interactive marionette stage with the puppet cast of the artwork Misrepresentations: Clitoris and Basketball. Pick a character, steer its wooden control with the mouse, make it talk, wave or cut its strings, and click it to switch between its 2020 and 2023 outfits. The basketball bounces across the whole page when it dribbles, and a small hoops game lets you throw baskets. Black text on white, drawn puppets with strings.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -111,6 +111,22 @@ footer{border-top:1.5px solid #000;padding:18px 0 28px;font-size:14px}
     <ul class="feed" id="feed"></ul>
   </div>
 </section>
+<style>
+.game{border-top:1.5px solid #000;padding-block:36px 48px}
+.game .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+.game p{margin:0}
+.court{border:1.5px solid #000;touch-action:none;user-select:none;-webkit-user-select:none}
+.court canvas{display:block;width:100%;height:auto;cursor:grab}
+.score{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:18px;padding-top:12px}
+.score b{font-weight:800}
+#gsay{min-height:1.6em;padding-top:8px}
+</style>
+<section class="wrap game" id="hoops">
+  <div class="head"><h2>Shoot some hoops</h2><p>Pull the ball back, aim and let go.</p></div>
+  <div class="court"><canvas id="gc" width="800" height="450" aria-label="Basketball game: drag the ball away from the hoop and release to throw"></canvas></div>
+  <div class="score"><span>Baskets <b id="gb">0</b></span><span>Throws <b id="gt">0</b></span><span>Best streak <b id="gs">0</b></span><button id="greset">Start again</button></div>
+  <p id="gsay" aria-live="polite"></p>
+</section>
 <footer><div class="wrap">All lines from Misrepresentations: Clitoris and Basketball (script, 2020). Any resemblance to living persons is a misrepresentation.</div></footer>
 
 <script>
@@ -149,12 +165,8 @@ const SUIT=`<g class="d"><path d="M-62 -6 L62 -6 L56 132 L-56 132Z" fill="#111"/
 
 const C=[
 {id:'narrator',name:'Narrator',kind:'puppet',
- prof:[['Role','Tells the story, the weather and the time'],['Look (2020)','Golden face, orange lips, purple brows, pink felt hat, dark purple top, black trousers, cream shoes'],['Look (2023)','Turquoise face, yellow and teal fabric hair, white fur jacket, pastel trousers, cream shoes']],
- parts:()=>({head:face('url(#gold)')+`<path d="M-30 -84 Q0 -100 34 -86 L30 -78 Q0 -90 -28 -76Z" fill="#e8288f"/><path d="M-36 -86 Q-4 -98 20 -90 L18 -82 Q-6 -92 -34 -80Z" fill="url(#diam)"/>`+feat('#ff7a1a','#7a3fd0','#2f7fe0'),
-  torso:torsoP('#2a2550')+`<rect x="-14" y="-12" width="28" height="18" rx="5" fill="#2a2550"/>`+waist('#141826'),
-  arm:sleeve('#2a2550')+hand('url(#gold)'),
-  leg:leg('#141826','#efe4cf')}),
- p23:()=>({head:face('#8fd3cc')+`<path d="M-36 -62 Q-40 -96 -6 -100 Q30 -104 38 -64 Q30 -72 22 -66 Q10 -80 -4 -70 Q-18 -80 -26 -66 Q-32 -72 -36 -62Z" fill="#ecd06a"/><path d="M-30 -74 q10 -8 18 2 M4 -88 q10 -6 18 4 M-14 -94 q6 6 0 12 M26 -76 q4 6 -2 10" stroke="#2a9aa0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-20 -70 q20 6 40 0 M-18 -36 q-4 -6 -2 -10 M18 -36 q4 -6 2 -10" stroke="#6fb3ac" stroke-width="1.5" fill="none"/>`+feat('#ff8a1a','#9b5fe0','#2f7fe0'),
+ prof:[['Role','Tells the story, the weather and the time'],['Look','Turquoise face, yellow and teal fabric hair, white fur jacket, pastel trousers, cream shoes']],
+ parts:()=>({head:face('#8fd3cc')+`<path d="M-36 -62 Q-40 -96 -6 -100 Q30 -104 38 -64 Q30 -72 22 -66 Q10 -80 -4 -70 Q-18 -80 -26 -66 Q-32 -72 -36 -62Z" fill="#ecd06a"/><path d="M-30 -74 q10 -8 18 2 M4 -88 q10 -6 18 4 M-14 -94 q6 6 0 12 M26 -76 q4 6 -2 10" stroke="#2a9aa0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-20 -70 q20 6 40 0 M-18 -36 q-4 -6 -2 -10 M18 -36 q4 -6 2 -10" stroke="#6fb3ac" stroke-width="1.5" fill="none"/>`+feat('#ff8a1a','#9b5fe0','#2f7fe0'),
   torso:`<path d="M-54 2 Q0 -16 54 2 L48 120 Q0 132 -48 120 Z" fill="url(#fur)" stroke="#bbb" stroke-width="2"/><rect x="-18" y="-16" width="36" height="20" rx="8" fill="url(#fur)" stroke="#bbb" stroke-width="2"/>`+waist('url(#pastel)'),
   arm:`<rect x="-15" y="-6" width="30" height="88" rx="14" fill="url(#fur)" stroke="#bbb" stroke-width="2"/>`+hand('#8fd3cc'),
   leg:leg('url(#pastel)','#efe4cf')}),
@@ -245,7 +257,7 @@ function dress(){
   $('yr').textContent=has?yr:'';
   $('outfit').style.display=has?'':'none';
   $('outfit').textContent='Outfit '+(yr===2020?2023:2020);
-  $('hint').textContent=c.kind==='car'?'Move to drive. Click Brumm Brumm to talk.':has?'Move to steer the control. Click the puppet to change the outfit (2020 / 2023).':'Move to steer the control. Click the ball to talk.';
+  $('hint').textContent=c.kind==='car'?'Move to drive. Click Brumm Brumm to talk.':has?'Move to steer the control. Click the puppet to change the outfit (2020 / 2023).':cur.kind==='ball'?'Move to steer the control. Click the ball to talk.':'Move to steer the control. Click the puppet to talk.';
 }
 function swap(){yr=yr===2020?2023:2020;dress();vy-=7;if(cur.kind==='band')mem.forEach(m=>m.w-=6)}
 function choose(id){
@@ -289,7 +301,7 @@ function say(txt){
 $('talk').onclick=()=>{sv.dataset.look='knit';say()};
 $('wave').onclick=()=>{
   if(cur.kind==='car'){talkT=60;say('Brumm Brumm!');return}
-  if(cur.kind==='ball'){vy-=14;say('Fancy passes.');return}
+  if(cur.kind==='ball'){bounceAll();say('Fancy passes.');return}
   wave=140;
   if(cur.lunda){sv.dataset.look='suit';say('New suit. The shoulders are bigger than my opinions.')}else say(cur.id==='doris-klit'?'Whoop.':'Hello!');
 };
@@ -299,6 +311,37 @@ $('cut').onclick=()=>{
   say(cut?(cur.kind==='ball'?'Taking the ball to the hoop.':cur.lunda?'Finally.':'Resist the social confrontation. Live in the forest.'):'Back on the strings. Fine.');
 };
 
+let away=false;
+function bounceAll(){
+  if(away)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){vy-=14;return}
+  const r=sv.getBoundingClientRect(),sc=r.width/800,S=Math.max(70,124*sc);
+  let x=r.left+bx*sc,y=r.top+by*sc,ux=(Math.random()<.5?-1:1)*(9+Math.random()*6),uy=-16,rot=0,n=0;
+  const el=document.createElement('div');
+  el.setAttribute('aria-hidden','true');
+  el.style.cssText=`position:fixed;left:0;top:0;width:${S}px;height:${S}px;pointer-events:none;z-index:50;will-change:transform`;
+  el.innerHTML=`<svg viewBox="-64 -64 128 128" width="100%" height="100%"><circle r="62" fill="#ff9a2e" stroke="#000" stroke-width="2"/><path d="M-62 4 Q0 -10 62 4 M-6 -58 Q14 0 -6 58 M-40 -44 Q-12 0 -40 44 M40 -44 Q12 0 40 44" stroke="#000" stroke-width="2" fill="none"/></svg>`;
+  document.body.append(el);away=true;
+  $('ball').style.visibility='hidden';$('sH').style.visibility='hidden';
+  const h=S/2;
+  (function fly(){
+    n++;const W=innerWidth,H=innerHeight;
+    if(n<420){
+      uy+=.7;x+=ux;y+=uy;
+      if(y>H-h){y=H-h;uy=-Math.max(Math.abs(uy)*.86,16+Math.random()*8)}
+      if(y<h){y=h;uy=Math.abs(uy)}
+      if(x<h){x=h;ux=Math.abs(ux)}
+      if(x>W-h){x=W-h;ux=-Math.abs(ux)}
+    }else{
+      const r2=sv.getBoundingClientRect(),s2=r2.width/800,gx=r2.left+bx*s2,gy=r2.top+by*s2;
+      x+=(gx-x)*.12;y+=(gy-y)*.12;ux=(gx-x)*.12;
+      if(n>470){el.remove();away=false;$('ball').style.visibility='';$('sH').style.visibility='';return}
+    }
+    rot+=ux*1.6;
+    el.style.transform=`translate(${(x-h).toFixed(1)}px,${(y-h).toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+    requestAnimationFrame(fly);
+  })();
+}
 function face2(){
   if(--blink<0)blink=160+Math.random()*200;
   sv.querySelectorAll('.eyes').forEach(e=>e.setAttribute('transform',blink<7?'translate(0 -48) scale(1 .12) translate(0 48)':''));
@@ -385,6 +428,55 @@ const route=()=>choose(location.hash.slice(1));
 addEventListener('hashchange',route);
 route();
 requestAnimationFrame(step);
+}
+</script>
+<script>
+{
+const cv=document.getElementById('gc'),g=cv.getContext('2d'),W=800,H=450,FL=430,BR=18;
+const lines=["Mmh, can I taste first?","Objects have personalities, someone once told me.","No, not really, but I was used to being played a lot.","Never really enjoyed being played. Too much attention.","If someone would put me on a plinth, I would jump.","Good morning!","I have a small cactus collection at home."];
+let hx=640,hy=200,b,drag=null,flying=false,scored=false,rest=0,life=0,bk=0,th=0,streak=0,best=0,li=0;
+try{best=+localStorage.getItem('mis-hoops-best')||0}catch(_){}
+const $=i=>document.getElementById(i);
+function ballHome(){b={x:110,y:FL-BR-60,vx:0,vy:0,r:0};flying=false;scored=false;rest=0;life=0}
+function newHoop(){hx=470+Math.random()*230;hy=140+Math.random()*150}
+function ui(){$('gb').textContent=bk;$('gt').textContent=th;$('gs').textContent=best}
+function size(){const w=cv.clientWidth,d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(w*H/W*d);g.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
+new ResizeObserver(size).observe(cv);
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+cv.addEventListener('pointerdown',e=>{if(flying)return;const[x,y]=pt(e);if(Math.hypot(x-b.x,y-b.y)<70){drag={x,y,cx:x,cy:y};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);drag.cx=x;drag.cy=y});
+cv.addEventListener('pointerup',()=>{if(!drag)return;let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy),mx=19;if(m>mx){vx*=mx/m;vy*=mx/m}drag=null;if(m<1.5)return;b.vx=vx;b.vy=vy;flying=true;th++;ui()});
+$('greset').onclick=()=>{bk=th=streak=0;$('gsay').textContent='';newHoop();ballHome();ui()};
+function rim(px,py){const dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);if(d<BR+3&&d>0){const nx=dx/d,ny=dy/d,v=b.vx*nx+b.vy*ny;if(v<0){b.vx-=1.6*v*nx;b.vy-=1.6*v*ny}b.x=px+nx*(BR+3);b.y=py+ny*(BR+3)}}
+function phys(){
+  if(!flying)return;
+  life++;const py=b.y;
+  b.vy+=.38;b.x+=b.vx;b.y+=b.vy;b.r+=b.vx*.05;
+  const L=hx-32,R=hx+32,bd=hx+40;
+  rim(L,hy);rim(R,hy);
+  if(b.x+BR>bd&&b.x-BR<bd+8&&b.y>hy-80&&b.y<hy+12){if(b.vx>0){b.x=bd-BR;b.vx*=-.6}else{b.x=bd+8+BR;b.vx*=-.6}}
+  if(!scored&&py<hy&&b.y>=hy&&b.x>L+4&&b.x<R-4&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}$('gsay').textContent='Basketball: '+lines[li++%lines.length];ui()}
+  if(b.y>FL-BR){b.y=FL-BR;b.vy*=-.62;b.vx*=.85;if(Math.abs(b.vy)<1.2)b.vy=0}
+  if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)*.7}
+  if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)*.7}
+  if(b.y>=FL-BR-1&&Math.abs(b.vx)<.4)rest++;
+  if(rest>30||life>600){if(!scored){streak=0;$('gsay').textContent='Basketball: I didn\'t get anything.'}else newHoop();ballHome()}
+}
+function ballArt(x,y,r){g.save();g.translate(x,y);g.rotate(r);g.fillStyle='#ff9a2e';g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.arc(0,0,BR,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-BR,1);g.quadraticCurveTo(0,-3,BR,1);g.moveTo(-2,-BR);g.quadraticCurveTo(4,0,-2,BR);g.moveTo(-12,-13);g.quadraticCurveTo(-4,0,-12,13);g.moveTo(12,-13);g.quadraticCurveTo(4,0,12,13);g.stroke();g.restore()}
+function draw(){
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.moveTo(0,FL);g.lineTo(W,FL);g.stroke();
+  const L=hx-32,R=hx+32,bd=hx+40;
+  g.fillStyle='#c9a46a';g.fillRect(bd+8,hy-20,6,FL-hy+20);g.strokeRect(bd+8,hy-20,6,FL-hy+20);
+  g.fillStyle='#fff';g.fillRect(bd,hy-80,8,92);g.strokeRect(bd,hy-80,8,92);
+  g.lineWidth=1;g.beginPath();for(let i=0;i<=4;i++){const x0=L+i*16,x1=L+10+i*11;g.moveTo(x0,hy);g.lineTo(x1,hy+40)}g.moveTo(L+4,hy+14);g.lineTo(R-4,hy+14);g.moveTo(L+8,hy+28);g.lineTo(R-8,hy+28);g.stroke();
+  ballArt(b.x,b.y,b.r);
+  g.strokeStyle='#e8321e';g.lineWidth=4;g.beginPath();g.moveTo(L,hy);g.lineTo(bd,hy);g.stroke();
+  if(drag){g.strokeStyle='#000';g.lineWidth=1.5;g.setLineDash([4,6]);let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy);if(m>19){vx*=19/m;vy*=19/m}let x=b.x,y=b.y;g.beginPath();g.moveTo(x,y);for(let i=0;i<22;i++){vy+=.38;x+=vx;y+=vy;g.lineTo(x,y)}g.stroke();g.setLineDash([])}
+  if(!flying&&!drag&&th===0){g.fillStyle='#000';g.font='600 16px Archivo,Helvetica,sans-serif';g.fillText('Pull me back',b.x-44,b.y-30)}
+}
+function loop(){phys();draw();requestAnimationFrame(loop)}
+ballHome();ui();size();loop();
 }
 </script>
 </body>
