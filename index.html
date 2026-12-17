@@ -293,18 +293,21 @@ sv.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(cur.kind==='car'){tx=M
 sv.addEventListener('pointerdown',e=>{const[x,y]=pt(e);if(!inside(x,y))return;if(cur.p23||cur.kind==='band')swap();else say()});
 $('outfit').onclick=swap;
 /* voices */
-const VO={narrator:[1,.95,0],marcello:[.6,.9,1],clitoris:[1.45,1.05,2],basketball:[1.25,1.15,3],gallerist:[.9,1.3,4],'lunda-stunda':[1.1,1,5],'brumm-brumm':[.4,.85,6],'doris-klit':[1.8,1.1,7]};
+const VO={narrator:[0,.95],marcello:[-.04,.9],clitoris:[.04,1.05],basketball:[.03,1.15],gallerist:[-.02,1.1],'lunda-stunda':[.02,1],'brumm-brumm':[-.05,.85],'doris-klit':[.05,1.1]};
+/* gender-neutral: one voice for everyone, pitch moved into the middle range */
+const FEM=/samantha|karen|moira|tessa|serena|fiona|victoria|allison|ava|susan|kate|zira|hazel|libby|sonia|martha|catherine|female|google us english/i,MAS=/daniel|alex|fred|arthur|oliver|rishi|tom|david|mark|george|ryan|aaron|gordon|lee|male/i;
+let base=null,basePitch=1;
 const syn=window.speechSynthesis;let voiceOn=false,vs=[];
-const loadV=()=>{try{const a=syn.getVoices();vs=a.filter(v=>/^en/i.test(v.lang));if(!vs.length)vs=a}catch(_){}};
+const loadV=()=>{try{const a=syn.getVoices();vs=a.filter(v=>/^en/i.test(v.lang));if(!vs.length)vs=a;base=vs.find(v=>FEM.test(v.name)&&!/\bmale/i.test(v.name))||vs.find(v=>MAS.test(v.name))||vs[0]||null;basePitch=!base?1:FEM.test(base.name)&&!/\bmale/i.test(base.name)?.78:MAS.test(base.name)?1.3:1}catch(_){}};
 if(syn){loadV();try{syn.addEventListener('voiceschanged',loadV)}catch(_){}}else $('voice').style.display='none';
 function speak(id,text,onend){
   if(!voiceOn||!syn)return false;
   const tx=String(text).replace(/\([^)]*\)/g,'').trim();if(!tx)return false;
   try{
     syn.cancel();
-    const u=new SpeechSynthesisUtterance(tx),o=VO[id]||[1,1,0];
-    u.pitch=o[0];u.rate=o[1];u.lang='en-GB';
-    if(vs.length)u.voice=vs[o[2]%vs.length];
+    const u=new SpeechSynthesisUtterance(tx),o=VO[id]||[0,1];
+    u.pitch=basePitch+o[0];u.rate=o[1];u.lang='en-GB';
+    if(base)u.voice=base;
     u.onend=u.onerror=()=>onend&&onend();
     syn.speak(u);return true;
   }catch(_){return false}
