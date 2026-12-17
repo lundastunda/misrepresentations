@@ -87,7 +87,7 @@ svg[data-look=knit] .d,svg[data-look=suit] .k{display:none}
   <button id="talk">Say something</button>
   <button id="cut">Cut the strings</button>
   <button id="wave">Wave</button>
-  <button id="voice" aria-pressed="true">Voices on</button>
+  <button id="voice" aria-pressed="false">Voices off</button>
   <button id="outfit">Outfit 2023</button>
   <small id="hint">Move to steer the control. Click the puppet to talk.</small>
 </div>
@@ -263,7 +263,7 @@ function dress(){
 }
 function swap(){yr=yr===2020?2023:2020;dress();vy-=7;if(cur.kind==='band')mem.forEach(m=>m.w-=6)}
 function choose(id){
-  const c=C.find(x=>x.id===id)||C.find(x=>x.id==='lunda-stunda');
+  const c=C.find(x=>x.id===id)||C.find(x=>x.id==='narrator');
   if(cur===c)return;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(_){};cur=c;li=0;cut=false;wave=0;talkT=0;
   document.querySelectorAll('#cast button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===c.id));
   $('pname').textContent=c.name;document.title=c.name+' · Misrepresentations';
@@ -294,7 +294,7 @@ sv.addEventListener('pointerdown',e=>{const[x,y]=pt(e);if(!inside(x,y))return;if
 $('outfit').onclick=swap;
 /* voices */
 const VO={narrator:[1,.95,0],marcello:[.6,.9,1],clitoris:[1.45,1.05,2],basketball:[1.25,1.15,3],gallerist:[.9,1.3,4],'lunda-stunda':[1.1,1,5],'brumm-brumm':[.4,.85,6],'doris-klit':[1.8,1.1,7]};
-const syn=window.speechSynthesis;let voiceOn=!!syn,vs=[];
+const syn=window.speechSynthesis;let voiceOn=false,vs=[];
 const loadV=()=>{try{const a=syn.getVoices();vs=a.filter(v=>/^en/i.test(v.lang));if(!vs.length)vs=a}catch(_){}};
 if(syn){loadV();try{syn.addEventListener('voiceschanged',loadV)}catch(_){}}else $('voice').style.display='none';
 function speak(id,text,onend){
