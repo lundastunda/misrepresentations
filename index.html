@@ -123,13 +123,13 @@ footer{border-top:1.5px solid #000;padding:18px 0 28px;font-size:14px}
 .score b{font-weight:800}
 #gsay{min-height:1.6em;padding-top:8px}
 </style>
-<section class="wrap game" id="hoops">
-  <div class="head"><h2>Shoot some hoops</h2><p>Pull the ball back, aim and let go.</p></div>
+<section class="wrap game" id="hoops" hidden>
+  <div class="head"><h2>Shoot some hoops</h2><p>Pull the ball back, follow the dotted line into the basket and let go.</p></div>
   <div class="court"><canvas id="gc" width="800" height="450" aria-label="Basketball game: drag the ball away from the hoop and release to throw"></canvas></div>
   <div class="score"><span>Baskets <b id="gb">0</b></span><span>Throws <b id="gt">0</b></span><span>Best streak <b id="gs">0</b></span><button id="greset">Start again</button></div>
   <p id="gsay" aria-live="polite"></p>
 </section>
-<footer><div class="wrap">All lines from Misrepresentations: Clitoris and Basketball (script, 2020). Any resemblance to living persons is a misrepresentation.</div></footer>
+<footer><div class="wrap">Lines from Misrepresentations: Clitoris and Basketball (script, 2020). Any resemblance to living persons is a misrepresentation.</div></footer>
 
 <script>
 {
@@ -172,7 +172,7 @@ const C=[
   torso:`<path d="M-54 2 Q0 -16 54 2 L48 120 Q0 132 -48 120 Z" fill="url(#fur)" stroke="#bbb" stroke-width="2"/><rect x="-18" y="-16" width="36" height="20" rx="8" fill="url(#fur)" stroke="#bbb" stroke-width="2"/>`+waist('url(#pastel)'),
   arm:`<rect x="-15" y="-6" width="30" height="88" rx="14" fill="url(#fur)" stroke="#bbb" stroke-width="2"/>`+hand('#8fd3cc'),
   leg:leg('url(#pastel)','#efe4cf')}),
- lines:["4th of April, it is almost 3pm.","The weather announcement for today is mostly sunny, small clouds, temperature: 20 degrees, feels like 23 degrees, chances of rain: 30%.","In a little town called PND, the main attraction is a basketball stadium.","Marcello's Ice Cream Truck isn't busy today, not even a single person is around.","Clitoris and Basketball met. The first impression didn't seem too bad.","Brumm Brumms are common in PND. They work on solar power and drive themselves.","We skip the part where Clitoris and Basketball are entering the stadium; at this point I don't want to bore my listeners.","For the record: the game ended in a tie, which is not so rare in non-binary basketball.","Next level on blind dates means, my turn is over and I will go to sleep."]},
+ lines:["4th of April, it is almost 3pm.", "In a little town called PND, the main attraction is a basketball stadium.", "Brumm Brumms are common in PND. They work on solar power and drive themselves.", "For the record: the game ended in a tie, which is not so rare in non-binary basketball."]},
 {id:'marcello',name:'Marcello',kind:'puppet',
  prof:[['Role','Runs the ice-cream truck and sets up the blind date'],['Name','Etymology: like a hammer'],['Look (2020)','Grey face, black hair with an orange band, red coat over a pinstriped suit, yellow shoes'],['Look (2023)','Grey face, long white curly hair, burlap coat with peach and neon green trim, striped green and blue suit, yellow shoes']],
  parts:()=>({head:face('#aeb2b6')+`<path d="M-30 -74 Q-26 -100 0 -100 Q28 -100 30 -74 Q16 -82 0 -82 Q-16 -82 -30 -74Z" fill="#141414"/><path d="M-26 -84 Q0 -96 26 -84" stroke="#ff6a2a" stroke-width="3" fill="none"/><path d="M0 -100 q-6 -14 4 -18 q6 6 -2 18" fill="none" stroke="#ff6a2a" stroke-width="3"/>`+feat('#c0392b','#9a5a3a','#5fb3e8'),
@@ -183,7 +183,7 @@ const C=[
   torso:`<path d="M-60 -4 L60 -4 L68 128 L24 118 L20 0 L-20 0 L-24 118 L-68 128Z" fill="url(#burlap)" stroke="#b6f53a" stroke-width="6" stroke-linejoin="round"/><path d="M-20 0 L-24 118 M20 0 L24 118" stroke="#f4a58a" stroke-width="5" fill="none"/><path d="M-50 30 l6 4 M-46 56 l7 2 M-52 84 l6 5 M46 40 l6 -3 M50 70 l5 4 M44 100 l7 2" stroke="#e0302a" stroke-width="3" stroke-linecap="round"/>`+torsoP('url(#gstripe)').replace('M-46 4','M-20 4').replace('46 4 L40','20 4 L20').replace('Q0 128 -40 118','Q0 124 -20 118'),
   arm:`<rect x="-12" y="-4" width="24" height="90" rx="10" fill="url(#gstripe)"/>`+hand('#b8bcbf'),
   leg:`<rect x="-13" y="0" width="26" height="118" rx="11" fill="url(#gstripe)"/><rect x="-15" y="110" width="32" height="22" rx="9" fill="#f2d22a"/><path d="M-8 116 q3 4 0 8 M2 115 h8 M2 122 h6" stroke="#6a5a10" stroke-width="2" fill="none"/>`}),
- lines:["I only can talk for myself. Or myself in the future or past. Which isn't me.","I am not the one you want me to be.","Today there is no gender.","I hate to be compared.","I would rather think about technology and plants.","Hello Clitoris, how are you?","I have hazelnut, cucumber, and chocolate.","Alright, enjoy your ice-cream, it's on the house, eh truck.","I can't remember, but the exhibition is by Lunda Stunda.","Adios!"]},
+ lines:["I am not the one you want me to be.", "Today there is no gender.", "I have hazelnut, cucumber, and chocolate.", "Adios!"]},
 {id:'clitoris',name:'Clitoris',kind:'puppet',spread:.8,
  prof:[['Role','Main character. On a blind date with Basketball'],['Look (2020)','Blue. Glans as head, crura as arms, walks on their vestibular bulbs. Grey hat and a gold necklace, as in the script.'],['Look (2023)','Carved wood, painted blue, without accessories'],['Works on','Internet visibility']],
  parts:()=>({head:`<g transform="scale(1.35)"><path d="M-14 -4 Q-30 -40 -14 -76 Q6 -104 26 -82 Q36 -66 22 -54 Q12 -48 14 -30 L12 -4Z" fill="#3446c8"/><path d="M-14 -76 Q4 -70 20 -58" stroke="#26339a" stroke-width="2" fill="none"/><path d="M-24 -78 Q2 -112 30 -84 L36 -80 Q4 -96 -26 -70Z" fill="#8d9096" stroke="#000" stroke-width="1"/></g>`,
@@ -194,17 +194,17 @@ const C=[
   torso:`<path d="M-26 2 Q0 -10 26 2 L22 60 Q0 70 -22 60Z" fill="#2f5bd8"/><path d="M-16 50 q6 10 0 18 M0 54 q4 10 0 16 M16 50 q-6 10 0 18" stroke="#2448b0" stroke-width="2" fill="none"/>`,
   arm:`<path d="M-18 -8 Q20 -4 16 70 Q12 132 0 144 Q-14 132 -18 70Z" fill="#2f5bd8"/><circle cx="0" cy="140" r="3" fill="none" stroke="#999" stroke-width="1.6"/>`,
   leg:`<path d="M-18 -50 Q20 -54 22 10 Q26 72 0 86 Q-26 72 -22 10Z" fill="#2f5bd8"/><circle cx="0" cy="82" r="3" fill="none" stroke="#999" stroke-width="1.6"/>`}),
- lines:["HELLO, Marcello, are you here?","Good, very good, excited for my blind date.","OK. Can I get a mix of everything?","You can taste from mine, you don't have any herpes, right?","Well, that will be a longer discussion.","Besides that, I work on my Internet visibility, I wanna get famous one day, you know?","And mostly, only my glans is displayed!","If someone would put me on a plinth, I would get no orgasm.","Nice, almost like my invisible 7653 nerves.","My aim is that the clitoris is everywhere on the Internet.","I mostly enjoy being played!","I want to digest."]},
+ lines:["Good, very good, excited for my blind date.", "Besides that, I work on my Internet visibility, I wanna get famous one day, you know?", "My aim is that the clitoris is everywhere on the Internet.", "I want to digest."]},
 {id:'basketball',name:'Basketball',kind:'ball',
  prof:[['Role','Main character. On a blind date with Clitoris'],['Past','Produced to tell exact analytical data to the referees. Got replaced by a better technology.'],['Hobbies','A small cactus collection, books, working with wood']],
- lines:["Good morning!","Mmh, can I taste first?","It seems I am dating a clitoris today, can you get herpes?","Oof, that's also gonna be a long story!","I have a small cactus collection at home.","If someone would put me on a plinth, I would jump.","Objects have personalities, someone once told me.","I didn't get anything.","No, not really, but I was used to being played a lot.","Got replaced by a better technology.","No, it's awesome. Never really enjoyed being played. Too much attention.","I want to vomit."]},
+ lines:["Good morning!", "I have a small cactus collection at home.", "Objects have personalities, someone once told me.", "I want to vomit."]},
 {id:'gallerist',name:'Gallerist',kind:'puppet',
  prof:[['Role','Appears out of nowhere in the exhibition'],['Speciality','The academic discourse of plinths'],['Look (2020)','Red face, yellow brows, red beanie with pompom, striped suit, turquoise shoes'],['Look (2023)','Pink face, long dark purple hair, blue patterned jumpsuit, turquoise shoes']],
  parts:()=>({head:face('#e2483a')+`<path d="M-34 -62 Q-30 -100 0 -100 Q30 -100 34 -62 Q16 -74 0 -74 Q-16 -74 -34 -62Z" fill="#d8303a"/><circle cx="-36" cy="-70" r="13" fill="#c21f2f"/>`+feat('#ffd84a','#f2c94c','#2f7fe0'),
   torso:torsoP('url(#stripe)'),arm:sleeve('url(#stripe)')+hand('#e2483a'),leg:`<rect x="-13" y="0" width="26" height="118" rx="11" fill="url(#stripe)"/><rect x="-16" y="110" width="34" height="22" rx="9" fill="#2fb3b8"/><path d="M-10 118 h8 M4 124 h8" stroke="#123" stroke-width="2"/>`}),
  p23:()=>({head:`<path d="M-40 -60 Q-44 -104 0 -102 Q44 -104 40 -60 L44 14 Q30 22 26 10 L26 -40 L-26 -40 L-26 10 Q-30 22 -44 14Z" fill="#3b1f5c"/>`+face('#ee5a63')+`<path d="M-34 -56 Q-30 -98 4 -98 Q34 -96 36 -58 Q20 -84 -2 -80 Q-20 -76 -34 -56Z" fill="#3b1f5c"/>`+feat('#b0202a','#3b1f5c','#2f7fe0'),
   torso:torsoP('url(#dots)'),arm:sleeve('url(#dots)')+hand('#ee5a63'),leg:`<rect x="-13" y="0" width="26" height="118" rx="11" fill="url(#dots)"/><rect x="-16" y="110" width="34" height="22" rx="9" fill="#2fb3b8"/>`}),
- lines:["Can I drop some lines?","lajdlfjls dkfja lk dljdl kfjaoia uewn clkajg zr eogn hxa kds","(is explaining the academic discourse of plinths)","Yes. Lunda Stunda. Over there."]},
+ lines:["Can I drop some lines?", "(is explaining the academic discourse of plinths)"]},
 {id:'lunda-stunda',name:'Lunda Stunda',kind:'puppet',lunda:true,
  prof:[['Role','The artist. Sculpture show in clitoral form, Scene 3'],['Roles','Lunda Stunda (2020), Lae Bloom (2023)'],['Look (2020)','Lilac face, white shirt, jeans; the hair changes with every line'],['Look (2023)','Lilac face, blue knitted hat, patchwork jacket, jeans, red shoes'],['Online','<a href="https://github.com/lundastunda">github.com/lundastunda</a>']],
  parts:()=>({head:face(LIL)+`<g id="hair">${HAIR[hc]}</g>`+feat('#d6262f','#c9a23e'),
@@ -215,13 +215,13 @@ const C=[
   torso:JACKET+SUIT,
   arm:`<g class="k"><rect x="-12" y="-4" width="24" height="92" rx="10" fill="url(#patch)" ${BK}/></g>`+LSUITARM+hand(LIL),
   leg:`<g class="k">${leg('#4a6fa5','#e0302a')}</g>`+LSUITLEG}),
- lines:["Hello, yes, that's me.","Eh, sure, what would you want to know?","I don't want to talk about how bad situations are. This should never be the position of an artist.","No, that's wrong. This can be a position for artists to take.","Let the viewer leave with irritation. Or give them some hope and happiness.","Last week I was eating ice-cream and I met this person called Marcello.","I never saw a clitoris in real life.","I went to several medical science museums to see a clitoris preserved by plastination. No success!","This show is very much a sculpture show.","Most of the sculptures are shaped in a clitoral form. Or if you wish, in a clitorallic form.","This one is called Spiky Rads. 8000 waved metal rads welded together.","Each clitoris has a different identity depending on how you look at it.","All species have clitorises.","This one is a misrepresentation of a misrepresentation.","Upstairs? A movie. A six minutes loop."]},
+ lines:["Hello, yes, that's me.", "Let the viewer leave with irritation. Or give them some hope and happiness.", "This show is very much a sculpture show.", "Each clitoris has a different identity depending on how you look at it.", "This one is a misrepresentation of a misrepresentation."]},
 {id:'brumm-brumm',name:'Brumm Brumm',kind:'car',
  prof:[['Role','Self-driving taxi of PND'],['Power','Solar'],['Colour','The yellow of safety vests. Not a lovely yellow from a bee or a beer.'],['Condition','Slopes a little on one side, the right tire almost airless']],
- lines:["Yes, where would you like to go?","Jump in. It will take us four minutes.","PND Al Wakrah Basketball Stadium. We've arrived.","You mean the one next to the supermarket? Of course!","Arrived.","(the tire) Hey, I can carry this Brumm Brumm all day long for more than 20 years."]},
+ lines:["Yes, where would you like to go?", "Jump in. It will take us four minutes.", "Arrived."]},
 {id:'doris-klit',name:'Doris Klit',kind:'band',
  prof:[['Role','The band. Plays the last song of the night'],['Members (2020)','Three small puppets: yellow, light blue and peach'],['Members (2023)','Blue face in a red robe; yellow face with flame hair in a pink metallic shirt; pink hair in a teal robe with shoes that say KLIT'],['Song','I Want It All'],['Brings','A gift box from Marcello']],
- lines:["I want to produce anger","I want to reduce anger","I want I want I want","I want so many things","I want to vomit anger and to digest anger","I want it all.","Did you like it?","You've come so far on the blind date, that's next level. whoop.","I take definitely plus maybe as a yes!","Best wishes from Marcello!"]}
+ lines:["I want to produce anger", "I want to reduce anger", "I want it all.", "Best wishes from Marcello!"]}
 ];
 
 /* ball and car art */
@@ -270,6 +270,7 @@ function choose(id){
   $('prof').innerHTML=c.prof.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('');
   sv.dataset.look='knit';
   dress();
+  $('hoops').hidden=c.id!=='basketball';
   $('puppet').style.display=c.kind==='puppet'?'':'none';
   $('ball').style.display=c.kind==='ball'?'':'none';$('band').style.display=c.kind==='band'?'':'none';
   $('car').style.display=c.kind==='car'?'':'none';
@@ -459,12 +460,12 @@ requestAnimationFrame(step);
 <script>
 {
 const cv=document.getElementById('gc'),g=cv.getContext('2d'),W=800,H=450,FL=430,BR=18;
-const lines=["Mmh, can I taste first?","Objects have personalities, someone once told me.","No, not really, but I was used to being played a lot.","Never really enjoyed being played. Too much attention.","If someone would put me on a plinth, I would jump.","Good morning!","I have a small cactus collection at home."];
-let hx=640,hy=200,b,drag=null,flying=false,scored=false,rest=0,life=0,bk=0,th=0,streak=0,best=0,li=0;
+const lines=["Good morning!","I have a small cactus collection at home.","Objects have personalities, someone once told me."];
+let hx=520,hy=230,b,drag=null,flying=false,scored=false,rest=0,life=0,bk=0,th=0,streak=0,best=0,li=0;
 try{best=+localStorage.getItem('mis-hoops-best')||0}catch(_){}
 const $=i=>document.getElementById(i);
 function ballHome(){b={x:110,y:FL-BR-60,vx:0,vy:0,r:0};flying=false;scored=false;rest=0;life=0}
-function newHoop(){hx=470+Math.random()*230;hy=140+Math.random()*150}
+function newHoop(){hx=430+Math.random()*170;hy=190+Math.random()*90}
 function ui(){$('gb').textContent=bk;$('gt').textContent=th;$('gs').textContent=best}
 function size(){const w=cv.clientWidth,d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(w*H/W*d);g.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
 new ResizeObserver(size).observe(cv);
@@ -473,15 +474,16 @@ cv.addEventListener('pointerdown',e=>{if(flying)return;const[x,y]=pt(e);if(Math.
 cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);drag.cx=x;drag.cy=y});
 cv.addEventListener('pointerup',()=>{if(!drag)return;let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy),mx=19;if(m>mx){vx*=mx/m;vy*=mx/m}drag=null;if(m<1.5)return;b.vx=vx;b.vy=vy;flying=true;th++;ui()});
 $('greset').onclick=()=>{bk=th=streak=0;$('gsay').textContent='';newHoop();ballHome();ui()};
-function rim(px,py){const dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);if(d<BR+3&&d>0){const nx=dx/d,ny=dy/d,v=b.vx*nx+b.vy*ny;if(v<0){b.vx-=1.6*v*nx;b.vy-=1.6*v*ny}b.x=px+nx*(BR+3);b.y=py+ny*(BR+3)}}
+function rim(px,py){const dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);if(d<BR+1&&d>0){const nx=dx/d,ny=dy/d,v=b.vx*nx+b.vy*ny;if(v<0){b.vx-=1.4*v*nx;b.vy-=1.4*v*ny}b.x=px+nx*(BR+1);b.y=py+ny*(BR+1)}}
 function phys(){
   if(!flying)return;
   life++;const py=b.y;
   b.vy+=.38;b.x+=b.vx;b.y+=b.vy;b.r+=b.vx*.05;
-  const L=hx-32,R=hx+32,bd=hx+40;
+  const L=hx-48,R=hx+32,bd=hx+40;
+  if(b.vy>0&&b.y<hy&&b.y>hy-90&&b.x>L-50&&b.x<R+10)b.vx+=((L+R)/2-b.x)*.012;
   rim(L,hy);rim(R,hy);
   if(b.x+BR>bd&&b.x-BR<bd+8&&b.y>hy-80&&b.y<hy+12){if(b.vx>0){b.x=bd-BR;b.vx*=-.6}else{b.x=bd+8+BR;b.vx*=-.6}}
-  if(!scored&&py<hy&&b.y>=hy&&b.x>L+4&&b.x<R-4&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=lines[li++%lines.length];$('gsay').textContent='Basketball: '+l;window.misSpeak&&misSpeak('basketball',l);ui()}
+  if(!scored&&py<hy+4&&b.y>=hy+4&&b.x>L&&b.x<R&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=lines[li++%lines.length];$('gsay').textContent='Basketball: '+l;window.misSpeak&&misSpeak('basketball',l);ui()}
   if(b.y>FL-BR){b.y=FL-BR;b.vy*=-.62;b.vx*=.85;if(Math.abs(b.vy)<1.2)b.vy=0}
   if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)*.7}
   if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)*.7}
@@ -492,13 +494,13 @@ function ballArt(x,y,r){g.save();g.translate(x,y);g.rotate(r);g.fillStyle='#ff9a
 function draw(){
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.moveTo(0,FL);g.lineTo(W,FL);g.stroke();
-  const L=hx-32,R=hx+32,bd=hx+40;
+  const L=hx-48,R=hx+32,bd=hx+40;
   g.fillStyle='#c9a46a';g.fillRect(bd+8,hy-20,6,FL-hy+20);g.strokeRect(bd+8,hy-20,6,FL-hy+20);
   g.fillStyle='#fff';g.fillRect(bd,hy-80,8,92);g.strokeRect(bd,hy-80,8,92);
-  g.lineWidth=1;g.beginPath();for(let i=0;i<=4;i++){const x0=L+i*16,x1=L+10+i*11;g.moveTo(x0,hy);g.lineTo(x1,hy+40)}g.moveTo(L+4,hy+14);g.lineTo(R-4,hy+14);g.moveTo(L+8,hy+28);g.lineTo(R-8,hy+28);g.stroke();
+  g.lineWidth=1;g.beginPath();for(let i=0;i<=4;i++){const w=(R-L)/4,x0=L+i*w,x1=L+12+i*(w-6);g.moveTo(x0,hy);g.lineTo(x1,hy+40)}g.moveTo(L+4,hy+14);g.lineTo(R-4,hy+14);g.moveTo(L+8,hy+28);g.lineTo(R-8,hy+28);g.stroke();
   ballArt(b.x,b.y,b.r);
   g.strokeStyle='#e8321e';g.lineWidth=4;g.beginPath();g.moveTo(L,hy);g.lineTo(bd,hy);g.stroke();
-  if(drag){g.strokeStyle='#000';g.lineWidth=1.5;g.setLineDash([4,6]);let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy);if(m>19){vx*=19/m;vy*=19/m}let x=b.x,y=b.y;g.beginPath();g.moveTo(x,y);for(let i=0;i<22;i++){vy+=.38;x+=vx;y+=vy;g.lineTo(x,y)}g.stroke();g.setLineDash([])}
+  if(drag){g.strokeStyle='#000';g.lineWidth=1.5;g.setLineDash([4,6]);let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy);if(m>19){vx*=19/m;vy*=19/m}let x=b.x,y=b.y;g.beginPath();g.moveTo(x,y);for(let i=0;i<60&&y<FL;i++){vy+=.38;x+=vx;y+=vy;g.lineTo(x,y)}g.stroke();g.setLineDash([])}
   if(!flying&&!drag&&th===0){g.fillStyle='#000';g.font='600 16px Archivo,Helvetica,sans-serif';g.fillText('Pull me back',b.x-44,b.y-30)}
 }
 function loop(){phys();draw();requestAnimationFrame(loop)}
