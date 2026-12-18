@@ -127,8 +127,10 @@ footer{border-top:1.5px solid #000;padding:18px 0 28px;font-size:14px}
 <section class="wrap game" id="hoops" hidden>
   <div class="head"><h2>Shoot some hoops</h2><p>Pull the ball back, follow the dotted line into the basket and let go. Doris Klit is cheering.</p></div>
   <div class="court"><canvas id="gc" width="800" height="450" aria-label="Basketball game: drag the ball away from the hoop and release to throw"></canvas></div>
-  <div class="score"><span>Baskets <b id="gb">0</b></span><span>Throws <b id="gt">0</b></span><span>Best streak <b id="gs">0</b></span><button id="greset">Start again</button></div>
+  <div class="score"><span>Baskets <b id="gb">0</b></span><span>Throws <b id="gt">0</b></span><span>Best streak <b id="gs">0</b></span><span id="gsong" hidden>Now playing: Doris Klit, song <span id="gsn">1</span> <button id="gstop">Stop the song</button></span><button id="greset">Start again</button></div>
   <p id="gsay" aria-live="polite"></p>
+  <p>At 5 baskets Doris Klit plays a song, at 10 baskets another one.</p>
+  <audio id="song" preload="none"></audio>
 </section>
 <footer><div class="wrap">Lines from Misrepresentations: Clitoris and Basketball (script, 2020). Any resemblance to living persons is a misrepresentation.</div></footer>
 
@@ -271,7 +273,7 @@ function choose(id){
   $('prof').innerHTML=c.prof.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('');
   sv.dataset.look='knit';
   dress();
-  $('hoops').hidden=c.id!=='basketball';
+  $('hoops').hidden=c.id!=='basketball';if(c.id!=='basketball'&&window.misStopSong)misStopSong();
   $('puppet').style.display=c.kind==='puppet'?'':'none';
   $('ball').style.display=c.kind==='ball'?'':'none';$('band').style.display=c.kind==='band'?'':'none';
   $('car').style.display=c.kind==='car'?'':'none';
@@ -462,6 +464,11 @@ requestAnimationFrame(step);
 {
 const cv=document.getElementById('gc'),g=cv.getContext('2d'),W=800,H=450,FL=430,BR=18;
 const lines=["Good morning!","I have a small cactus collection at home.","Objects have personalities, someone once told me."];
+const SG=['songs/doris-klit-1.mp3','songs/doris-klit-2.mp3'],au=document.getElementById('song');let unlocked=false,playing=0;
+function unlock(){if(unlocked)return;unlocked=true;try{au.src=SG[0];au.muted=true;const p=au.play();p&&p.then(()=>{if(!playing){au.pause();au.currentTime=0}au.muted=false}).catch(()=>{au.muted=false})}catch(_){}}
+function playSong(n){try{if(!au.src.endsWith(SG[n-1]))au.src=SG[n-1];au.muted=false;au.currentTime=0;const p=au.play();p&&p.catch(()=>{})}catch(_){}playing=n;document.getElementById('gsn').textContent=n;document.getElementById('gsong').hidden=false}
+function stopSong(){try{au.pause()}catch(_){}playing=0;document.getElementById('gsong').hidden=true}
+au.addEventListener('ended',stopSong);window.misStopSong=stopSong;
 const DK=["I want to produce anger","I want to reduce anger","I want it all."];let jump=0,dki=0,dkSay='',dkT=0,fr=0;
 let hx=520,hy=230,b,drag=null,flying=false,scored=false,rest=0,life=0,bk=0,th=0,streak=0,best=0,li=0;
 try{best=+localStorage.getItem('mis-hoops-best')||0}catch(_){}
@@ -472,10 +479,11 @@ function ui(){$('gb').textContent=bk;$('gt').textContent=th;$('gs').textContent=
 function size(){const w=cv.clientWidth,d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(w*H/W*d);g.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
 new ResizeObserver(size).observe(cv);
 function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
-cv.addEventListener('pointerdown',e=>{if(flying)return;const[x,y]=pt(e);if(Math.hypot(x-b.x,y-b.y)<70){drag={x,y,cx:x,cy:y};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointerdown',e=>{unlock();if(flying)return;const[x,y]=pt(e);if(Math.hypot(x-b.x,y-b.y)<70){drag={x,y,cx:x,cy:y};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e);drag.cx=x;drag.cy=y});
 cv.addEventListener('pointerup',()=>{if(!drag)return;let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy),mx=19;if(m>mx){vx*=mx/m;vy*=mx/m}drag=null;if(m<1.5)return;b.vx=vx;b.vy=vy;flying=true;th++;ui()});
-$('greset').onclick=()=>{bk=th=streak=0;$('gsay').textContent='';newHoop();ballHome();ui()};
+$('gstop').onclick=stopSong;
+$('greset').onclick=()=>{stopSong();bk=th=streak=0;$('gsay').textContent='';newHoop();ballHome();ui()};
 function rim(px,py){const dx=b.x-px,dy=b.y-py,d=Math.hypot(dx,dy);if(d<BR+1&&d>0){const nx=dx/d,ny=dy/d,v=b.vx*nx+b.vy*ny;if(v<0){b.vx-=1.4*v*nx;b.vy-=1.4*v*ny}b.x=px+nx*(BR+1);b.y=py+ny*(BR+1)}}
 function phys(){
   if(!flying)return;
@@ -485,12 +493,12 @@ function phys(){
   if(b.vy>0&&b.y<hy&&b.y>hy-90&&b.x>L-50&&b.x<R+10)b.vx+=((L+R)/2-b.x)*.012;
   rim(L,hy);rim(R,hy);
   if(b.x+BR>bd&&b.x-BR<bd+8&&b.y>hy-80&&b.y<hy+12){if(b.vx>0){b.x=bd-BR;b.vx*=-.6}else{b.x=bd+8+BR;b.vx*=-.6}}
-  if(!scored&&py<hy+4&&b.y>=hy+4&&b.x>L&&b.x<R&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=DK[dki++%DK.length];jump=50;dkSay=l;dkT=150;$('gsay').textContent='Doris Klit: '+l;window.misSpeak&&misSpeak('doris-klit',l);ui()}
+  if(!scored&&py<hy+4&&b.y>=hy+4&&b.x>L&&b.x<R&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=DK[dki++%DK.length];jump=50;dkSay=l;dkT=150;$('gsay').textContent='Doris Klit: '+l;if(bk===5)playSong(1);else if(bk===10)playSong(2);else if(!playing)window.misSpeak&&misSpeak('doris-klit',l);ui()}
   if(b.y>FL-BR){b.y=FL-BR;b.vy*=-.62;b.vx*=.85;if(Math.abs(b.vy)<1.2)b.vy=0}
   if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)*.7}
   if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)*.7}
   if(b.y>=FL-BR-1&&Math.abs(b.vx)<.4)rest++;
-  if(rest>30||life>600){if(!scored){streak=0;$('gsay').textContent='Basketball: I didn\'t get anything.';window.misSpeak&&misSpeak('basketball','I didn\'t get anything.')}else newHoop();ballHome()}
+  if(rest>30||life>600){if(!scored){streak=0;$('gsay').textContent='Basketball: I didn\'t get anything.';!playing&&window.misSpeak&&misSpeak('basketball','I didn\'t get anything.')}else newHoop();ballHome()}
 }
 function ballArt(x,y,r){g.save();g.translate(x,y);g.rotate(r);g.fillStyle='#ff9a2e';g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.arc(0,0,BR,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-BR,1);g.quadraticCurveTo(0,-3,BR,1);g.moveTo(-2,-BR);g.quadraticCurveTo(4,0,-2,BR);g.moveTo(-12,-13);g.quadraticCurveTo(-4,0,-12,13);g.moveTo(12,-13);g.quadraticCurveTo(4,0,12,13);g.stroke();g.restore()}
 const MB=[['#7ab0e8','#111','#e02a2a','#7ab0e8','#7ab0e8',0],['#f2e23a','#3a2a1a','#f2c6e6','#f2e23a','#111',1],['#e8c48e','#f03aa0','#1f8f9a','#e8c48e','#f03aa0',2]];
@@ -513,10 +521,11 @@ function member(x,y,m,up){
 }
 function band(){
   fr++;
-  const up=jump>0;
+  const up=jump>0||(playing&&Math.sin(fr/9)>0);
   MB.forEach((m,i)=>{
     let off=Math.abs(Math.sin(fr/14+i*1.3))*3;
     if(jump>0)off=Math.sin((50-jump)/50*Math.PI)*34*(1+((i+1)%2)*.25);
+    else if(playing)off=Math.abs(Math.sin(fr/9+i*1.1))*22;
     member(250+i*44,FL-27-off,m,up);
   });
   if(jump>0)jump--;
