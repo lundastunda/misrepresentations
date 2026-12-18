@@ -125,7 +125,7 @@ footer{border-top:1.5px solid #000;padding:18px 0 28px;font-size:14px}
 #gsay{min-height:1.6em;padding-top:8px}
 </style>
 <section class="wrap game" id="hoops" hidden>
-  <div class="head"><h2>Shoot some hoops</h2><p>Pull the ball back, follow the dotted line into the basket and let go.</p></div>
+  <div class="head"><h2>Shoot some hoops</h2><p>Pull the ball back, follow the dotted line into the basket and let go. Doris Klit is cheering.</p></div>
   <div class="court"><canvas id="gc" width="800" height="450" aria-label="Basketball game: drag the ball away from the hoop and release to throw"></canvas></div>
   <div class="score"><span>Baskets <b id="gb">0</b></span><span>Throws <b id="gt">0</b></span><span>Best streak <b id="gs">0</b></span><button id="greset">Start again</button></div>
   <p id="gsay" aria-live="polite"></p>
@@ -222,7 +222,7 @@ const C=[
  lines:["Yes, where would you like to go?", "Jump in. It will take us four minutes.", "Arrived."]},
 {id:'doris-klit',name:'Doris Klit',kind:'band',
  prof:[['Role','The band. Plays the last song of the night'],['Members (2020)','Three small puppets: yellow, light blue and peach'],['Members (2023)','Blue face in a red robe; yellow face with flame hair in a pink metallic shirt; pink hair in a teal robe with shoes that say KLIT'],['Song','I Want It All'],['Brings','A gift box from Marcello']],
- lines:["I want to produce anger", "I want to reduce anger", "I want it all.", "Best wishes from Marcello!"]}
+ lines:["I want to produce anger", "I want to reduce anger", "I want it all."]}
 ];
 
 /* ball and car art */
@@ -462,6 +462,7 @@ requestAnimationFrame(step);
 {
 const cv=document.getElementById('gc'),g=cv.getContext('2d'),W=800,H=450,FL=430,BR=18;
 const lines=["Good morning!","I have a small cactus collection at home.","Objects have personalities, someone once told me."];
+const DK=["I want to produce anger","I want to reduce anger","I want it all."];let jump=0,dki=0,dkSay='',dkT=0,fr=0;
 let hx=520,hy=230,b,drag=null,flying=false,scored=false,rest=0,life=0,bk=0,th=0,streak=0,best=0,li=0;
 try{best=+localStorage.getItem('mis-hoops-best')||0}catch(_){}
 const $=i=>document.getElementById(i);
@@ -484,7 +485,7 @@ function phys(){
   if(b.vy>0&&b.y<hy&&b.y>hy-90&&b.x>L-50&&b.x<R+10)b.vx+=((L+R)/2-b.x)*.012;
   rim(L,hy);rim(R,hy);
   if(b.x+BR>bd&&b.x-BR<bd+8&&b.y>hy-80&&b.y<hy+12){if(b.vx>0){b.x=bd-BR;b.vx*=-.6}else{b.x=bd+8+BR;b.vx*=-.6}}
-  if(!scored&&py<hy+4&&b.y>=hy+4&&b.x>L&&b.x<R&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=lines[li++%lines.length];$('gsay').textContent='Basketball: '+l;window.misSpeak&&misSpeak('basketball',l);ui()}
+  if(!scored&&py<hy+4&&b.y>=hy+4&&b.x>L&&b.x<R&&b.vy>0){scored=true;bk++;streak++;if(streak>best){best=streak;try{localStorage.setItem('mis-hoops-best',best)}catch(_){}}const l=DK[dki++%DK.length];jump=50;dkSay=l;dkT=150;$('gsay').textContent='Doris Klit: '+l;window.misSpeak&&misSpeak('doris-klit',l);ui()}
   if(b.y>FL-BR){b.y=FL-BR;b.vy*=-.62;b.vx*=.85;if(Math.abs(b.vy)<1.2)b.vy=0}
   if(b.x<BR){b.x=BR;b.vx=Math.abs(b.vx)*.7}
   if(b.x>W-BR){b.x=W-BR;b.vx=-Math.abs(b.vx)*.7}
@@ -492,6 +493,37 @@ function phys(){
   if(rest>30||life>600){if(!scored){streak=0;$('gsay').textContent='Basketball: I didn\'t get anything.';window.misSpeak&&misSpeak('basketball','I didn\'t get anything.')}else newHoop();ballHome()}
 }
 function ballArt(x,y,r){g.save();g.translate(x,y);g.rotate(r);g.fillStyle='#ff9a2e';g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.arc(0,0,BR,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-BR,1);g.quadraticCurveTo(0,-3,BR,1);g.moveTo(-2,-BR);g.quadraticCurveTo(4,0,-2,BR);g.moveTo(-12,-13);g.quadraticCurveTo(-4,0,-12,13);g.moveTo(12,-13);g.quadraticCurveTo(4,0,12,13);g.stroke();g.restore()}
+const MB=[['#7ab0e8','#111','#e02a2a','#7ab0e8','#7ab0e8',0],['#f2e23a','#3a2a1a','#f2c6e6','#f2e23a','#111',1],['#e8c48e','#f03aa0','#1f8f9a','#e8c48e','#f03aa0',2]];
+function member(x,y,m,up){
+  const[fc,hc,bc,lc,sc,k]=m;
+  g.strokeStyle='#000';g.lineWidth=.6;g.beginPath();g.moveTo(x,y-40);g.lineTo(x,0);g.moveTo(x-12,y-14);g.lineTo(x-12,0);g.moveTo(x+12,y-14);g.lineTo(x+12,0);g.stroke();
+  g.fillStyle=lc;g.fillRect(x-6,y+6,5,18);g.fillRect(x+1,y+6,5,18);
+  g.fillStyle=sc;g.fillRect(x-8,y+22,7,5);g.fillRect(x+1,y+22,7,5);
+  g.fillStyle=bc;g.beginPath();g.moveTo(x-9,y-24);g.lineTo(x+9,y-24);g.lineTo(x+13,y+10);g.lineTo(x-13,y+10);g.closePath();g.fill();
+  g.save();g.lineCap='round';g.strokeStyle=bc;g.lineWidth=5;g.beginPath();
+  if(up){g.moveTo(x-8,y-20);g.lineTo(x-14,y-36);g.moveTo(x+8,y-20);g.lineTo(x+14,y-36)}else{g.moveTo(x-8,y-20);g.lineTo(x-12,y-4);g.moveTo(x+8,y-20);g.lineTo(x+12,y-4)}
+  g.stroke();g.restore();
+  g.fillStyle=fc;g.beginPath();g.arc(x,y-33,9,0,7);g.fill();
+  g.fillStyle=hc;g.beginPath();
+  if(k===0){g.arc(x,y-35,9,Math.PI*1.05,Math.PI*1.95)}
+  else if(k===1){g.moveTo(x-9,y-36);g.lineTo(x-7,y-47);g.lineTo(x-3,y-40);g.lineTo(x,y-50);g.lineTo(x+3,y-40);g.lineTo(x+7,y-47);g.lineTo(x+9,y-36)}
+  else{g.arc(x-5,y-43,5,0,7);g.arc(x+1,y-45,5.5,0,7);g.arc(x+6,y-42,5,0,7)}
+  g.fill();
+  g.fillStyle='#000';g.fillRect(x-4,y-35,2,2.4);g.fillRect(x+2,y-35,2,2.4);
+}
+function band(){
+  fr++;
+  const up=jump>0;
+  MB.forEach((m,i)=>{
+    let off=Math.abs(Math.sin(fr/14+i*1.3))*3;
+    if(jump>0)off=Math.sin((50-jump)/50*Math.PI)*34*(1+((i+1)%2)*.25);
+    member(250+i*44,FL-27-off,m,up);
+  });
+  if(jump>0)jump--;
+  if(dkT>0){dkT--;g.font='600 15px Archivo,Helvetica,sans-serif';const w=g.measureText(dkSay).width+20,x=Math.min(W-w-8,230),y=FL-150;
+    g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=1.2;g.beginPath();g.roundRect?g.roundRect(x,y,w,30,12):g.rect(x,y,w,30);g.fill();g.stroke();
+    g.fillStyle='#000';g.fillText(dkSay,x+10,y+20)}
+}
 function draw(){
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.strokeStyle='#000';g.lineWidth=1.5;g.beginPath();g.moveTo(0,FL);g.lineTo(W,FL);g.stroke();
@@ -499,6 +531,7 @@ function draw(){
   g.fillStyle='#c9a46a';g.fillRect(bd+8,hy-20,6,FL-hy+20);g.strokeRect(bd+8,hy-20,6,FL-hy+20);
   g.fillStyle='#fff';g.fillRect(bd,hy-80,8,92);g.strokeRect(bd,hy-80,8,92);
   g.lineWidth=1;g.beginPath();for(let i=0;i<=4;i++){const w=(R-L)/4,x0=L+i*w,x1=L+12+i*(w-6);g.moveTo(x0,hy);g.lineTo(x1,hy+40)}g.moveTo(L+4,hy+14);g.lineTo(R-4,hy+14);g.moveTo(L+8,hy+28);g.lineTo(R-8,hy+28);g.stroke();
+  band();
   ballArt(b.x,b.y,b.r);
   g.strokeStyle='#e8321e';g.lineWidth=4;g.beginPath();g.moveTo(L,hy);g.lineTo(bd,hy);g.stroke();
   if(drag){g.strokeStyle='#000';g.lineWidth=1.5;g.setLineDash([4,6]);let vx=(drag.x-drag.cx)*.11,vy=(drag.y-drag.cy)*.11;const m=Math.hypot(vx,vy);if(m>19){vx*=19/m;vy*=19/m}let x=b.x,y=b.y;g.beginPath();g.moveTo(x,y);for(let i=0;i<60&&y<FL;i++){vy+=.38;x+=vx;y+=vy;g.lineTo(x,y)}g.stroke();g.setLineDash([])}
